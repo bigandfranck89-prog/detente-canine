@@ -101,6 +101,18 @@ td{padding:14px;border-top:1px solid #F3E4E8}
 .produit .corps{padding:20px}
 .produit .prixp{font-size:1.35rem;font-weight:800;color:var(--orange-fonce)}
 .produit .voir-modeles{display:inline-block;margin-top:10px;font-weight:800;color:var(--orange-fonce)}
+.sous-rub{margin:30px 0 4px;font-size:1.15rem}
+.produits.mini{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.produits.mini .produit img{aspect-ratio:1/1}
+.produits.mini .corps{padding:12px 13px 14px}
+.produits.mini h3{font-size:.98rem;margin:0 0 2px}
+.produits.mini .prixp{font-size:1.1rem}
+.produits.mini .corps p:last-child{font-size:.84rem;line-height:1.35;margin:4px 0 0}
+a.produit{display:block;color:inherit;text-decoration:none}
+.nuancier-boules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.nuancier-boules figure{margin:0;text-align:center}
+.nuancier-boules img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.nuancier-boules figcaption{font-size:.8rem;font-weight:700;margin-top:5px}
 /* coloris paracorde / biothane */
 .coloris{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .coloris .sw{width:80px;text-align:center;font-size:.74rem;color:var(--texte);line-height:1.15}
@@ -340,18 +352,56 @@ body:has(.modal.ouvert) header, body:has(#lightbox[style*="display: block"]) hea
   <span class="tag">🎁 Nouveau · Atelier Brasa</span>
   <h2>Créations 3D pour votre chien</h2>
   <p class="sous-titre">Imprimées en 3D à Verlin, <strong>au prénom de votre chien ou au texte de votre choix</strong>, dans les couleurs de votre choix. Commande en ligne · retrait lors du rendez-vous toilettage de votre chien, ou envoi par la poste.</p>
+  <h3 class="sous-rub">🎄 Les boules de Noël</h3>
   <div class="produits">
-    <div class="produit"><img src="photos/creations/boule-yuzu.jpg" alt="Boule de Noël ivoire au prénom Yuzu, empreintes de pattes vertes">
+    <div class="produit" onclick="commander3d('Boule de Noël au prénom — 16,90 €')"><img src="photos/creations/boule-yuzu.jpg" alt="Boule de Noël ivoire au prénom Yuzu, empreintes de pattes vertes">
       <div class="corps"><h3>Boule de Noël au prénom</h3><p class="prixp">16,90 €</p><p>Le prénom de votre chien ou un mot court, en relief. Ø 6,6 cm, anneau intégré.</p></div></div>
-    <div class="produit"><img src="photos/creations/boule-venus-ouverte.jpg" alt="Boule de Noël rouge au prénom Vénus, ouverte en deux">
+    <div class="produit" onclick="commander3d('Boule de Noël au prénom — 16,90 €')"><img src="photos/creations/boule-venus-ouverte.jpg" alt="Boule de Noël rouge au prénom Vénus, ouverte en deux">
       <div class="corps"><h3>Elle s'ouvre en deux</h3><p class="prixp">Cachette incluse</p><p>Pour y glisser une friandise ou un petit mot avant de l'accrocher au sapin.</p></div></div>
-    <div class="produit"><img src="photos/creations/boule-venus.jpg" alt="Boule de Noël rouge au prénom Vénus">
+    <div class="produit" onclick="commander3d('Lot de 3 boules — 44,90 €')"><img src="photos/creations/boule-venus.jpg" alt="Boule de Noël rouge au prénom Vénus">
       <div class="corps"><h3>Le lot de 3 boules</h3><p class="prixp">44,90 €</p><p>Trois prénoms, trois couleurs au choix, au lieu de 50,70 €.</p></div></div>
+    <div class="produit" onclick="commander3d('Boule plate « Premier Noël » — 9,90 €')"><img src="photos/creations/boule-plate.jpg" alt="Deux boules plates « Premier Noël de Yuzu 2026 », ivoire et noire" loading="lazy">
+      <div class="corps"><h3>Boule plate « Premier Noël »</h3><p class="prixp">9,90 €</p><p>Pour le premier Noël de votre chiot : son prénom devant, l'année derrière. Deux couleurs au choix.</p></div></div>
   </div>
-  <div class="note-info">🎨 <strong>Couleurs :</strong> boule ivoire, rouge, vert olive ou noir pailleté · prénom rose doré, doré, argenté, rouge ou ivoire. D'autres couleurs sur demande.</div>
+  <div class="nuancier-boules">
+    <figure><img src="photos/creations/couleur-ivoire.jpg" alt="Boule ivoire au prénom Yuzu" loading="lazy"><figcaption>Ivoire</figcaption></figure>
+    <figure><img src="photos/creations/couleur-rouge.jpg" alt="Boule rouge au prénom Vénus" loading="lazy"><figcaption>Rouge</figcaption></figure>
+    <figure><img src="photos/creations/couleur-vert.jpg" alt="Boule vert olive au prénom Stella" loading="lazy"><figcaption>Vert olive</figcaption></figure>
+    <figure><img src="photos/creations/couleur-noir.jpg" alt="Boule noir pailleté au prénom Olympe" loading="lazy"><figcaption>Noir pailleté</figcaption></figure>
+  </div>
+
+  <h3 class="sous-rub">🐾 Au prénom de votre chien</h3>
+  <div class="produits mini">
+    <div class="produit" onclick="commander3d('Médaille ronde — 8,90 €')"><img src="photos/creations/medaille-ronde.jpg" alt="Deux médailles rondes au prénom Gaïa, ivoire et noire" loading="lazy">
+      <div class="corps"><h3>Médaille ronde</h3><p class="prixp">8,90 €</p><p>Ø 4,5 cm, légère et silencieuse : le prénom devant, votre téléphone au dos.</p></div></div>
+    <div class="produit" onclick="commander3d('Médaille os — 8,90 €')"><img src="photos/creations/medaille-os.jpg" alt="Médaille en forme d'os au prénom Gaïa" loading="lazy">
+      <div class="corps"><h3>Médaille os</h3><p class="prixp">8,90 €</p><p>Prénom devant, téléphone derrière, pour les petits et moyens chiens.</p></div></div>
+    <div class="produit" onclick="commander3d('Plaque « Ici vit… » — 19,90 €')"><img src="photos/creations/plaque-ici-vit.jpg" alt="Plaque en forme de niche « Ici vit Gaïa »" loading="lazy">
+      <div class="corps"><h3>Plaque « Ici vit… »</h3><p class="prixp">19,90 €</p><p>Pour la porte ou la niche. Prénom et motif en relief, 14 × 11 cm, deux couleurs au choix.</p></div></div>
+    <div class="produit" onclick="commander3d('Plaque os — 19,90 €')"><img src="photos/creations/plaque-os.jpg" alt="Grande plaque en forme d'os au prénom Ulysse, effet bois" loading="lazy">
+      <div class="corps"><h3>Plaque os 20 cm</h3><p class="prixp">19,90 €</p><p>Effet bois noyer, prénom en chêne clair. Pour la niche, le panier ou le mur.</p></div></div>
+    <div class="produit" onclick="commander3d('Patère queue de chien — 24,90 €')"><img src="photos/creations/patere.jpg" alt="Patère murale en forme d'arrière-train de chien, la queue en crochet" loading="lazy">
+      <div class="corps"><h3>Patère queue de chien</h3><p class="prixp">24,90 €</p><p>La queue sert de crochet pour la laisse. Prénom sur le socle, vis fournies.</p></div></div>
+  </div>
+
+  <h3 class="sous-rub">🏡 Et aussi, sur notre boutique Etsy</h3>
+  <div class="produits mini">
+    <a class="produit" href="https://www.etsy.com/listing/4611120077" target="_blank" rel="noopener"><img src="photos/creations/figurine.jpg" alt="Figurine de chien Hovawart sur socle" loading="lazy">
+      <div class="corps"><h3>Figurine de chien</h3><p class="prixp">34,90 €</p><p>Un Hovawart de 14 cm sur socle. Votre chien d'après photo : au salon (49,90 €).</p></div></a>
+    <a class="produit" href="https://www.etsy.com/listing/4611137348" target="_blank" rel="noopener"><img src="photos/creations/sapin.jpg" alt="Petit sapin de Noël de table vert, étoile rose dorée" loading="lazy">
+      <div class="corps"><h3>Sapin de table</h3><p class="prixp">11,90 €</p><p>Deux pièces qui s'emboîtent : 13,5 cm, quatre couleurs, se range à plat.</p></div></a>
+    <a class="produit" href="https://www.etsy.com/listing/4611116825" target="_blank" rel="noopener"><img src="photos/creations/papillon.jpg" alt="Grand papillon monarque noir et rose doré" loading="lazy">
+      <div class="corps"><h3>Papillon monarque</h3><p class="prixp">16,90 €</p><p>21 cm, ailes en relief : à poser sur une étagère ou à fixer au mur.</p></div></a>
+    <a class="produit" href="https://www.etsy.com/listing/4611117777" target="_blank" rel="noopener"><img src="photos/creations/hippocampe.jpg" alt="Hippocampe rose doré à nageoire verte translucide" loading="lazy">
+      <div class="corps"><h3>Hippocampe</h3><p class="prixp">12,90 €</p><p>22 cm, corps rose doré, nageoire translucide qui laisse passer la lumière.</p></div></a>
+    <a class="produit" href="https://www.etsy.com/listing/4611122195" target="_blank" rel="noopener"><img src="photos/creations/phare.jpg" alt="Phare noir et blanc qui range deux raquettes de ping-pong et les balles" loading="lazy">
+      <div class="corps"><h3>Phare range-raquettes</h3><p class="prixp">69,90 €</p><p>Un phare de 25 cm qui range 2 raquettes de ping-pong et les balles.</p></div></a>
+  </div>
+  <p class="sous-titre" style="margin-top:10px">Commande, paiement et conditions de vente sur Etsy · <a href="https://www.etsy.com/shop/AtelierBrasa" target="_blank" rel="noopener">toute la boutique Atelier Brasa</a></p>
+  <div class="note-info">🎨 <strong>Couleurs :</strong> boule ivoire, rouge, vert olive ou noir pailleté · prénom rose doré, doré, argenté, rouge ou ivoire · médailles et plaques en deux couleurs au choix. D'autres couleurs sur demande.</div>
   <div class="note-info">🎄 <strong>Pour Noël :</strong> commandez avant le <strong>12 décembre</strong> pour un envoi par la poste, ou avant le <strong>18 décembre</strong> pour un retrait à votre rendez-vous toilettage.</div>
-  <div class="note-info">📦 <strong>Comment ça marche :</strong> envoyez votre demande avec le formulaire ci-dessous. Nous vous confirmons la commande et vous transmettons les coordonnées pour le virement. Retrait lors du rendez-vous toilettage de votre chien — <strong>le salon reçoit uniquement sur rendez-vous</strong> — ou envoi par la poste.</div>
-  <p class="sous-titre" style="margin-top:14px">D'autres créations arrivent bientôt ici : médailles au prénom, plaques de porte, patères à laisse, figurines…</p>
+  <div class="note-info">📦 <strong>Comment commander</strong> (boules, médailles, plaques, patère) : touchez la création qui vous plaît ou utilisez le formulaire ci-dessous. Nous vous confirmons la commande et vous transmettons les coordonnées pour le virement. Retrait lors du rendez-vous toilettage de votre chien — <strong>le salon reçoit uniquement sur rendez-vous</strong> — ou envoi par la poste.</div>
+  <p class="sous-titre" style="margin-top:14px">Une autre idée ? Nous créons aussi sur mesure : décrivez-la dans le formulaire (sur devis).</p>
   <p style="margin-top:14px"><a class="btn" href="#rdv" onclick="preselect('creations3d')">Commander une création 3D</a></p>
   <p style="margin-top:12px;font-size:.8rem;opacity:.75">Créations 3D vendues par Atelier Brasa — Franck Bigand, entrepreneur individuel, 7 lieu-dit Les Martins, 89330 Verlin · bigandfranck89@gmail.com · 06 30 52 99 86 · SIREN 519 339 170 · TVA non applicable, art. 293 B du CGI. Objets personnalisés fabriqués à la demande : pas de droit de rétractation (Code de la consommation, art. L221-28, 3°). Frais d'envoi indiqués avec la confirmation de commande, avant tout paiement. Garantie légale de conformité de 2 ans. Médiation de la consommation : conformément aux articles L616-1 et R616-1 du Code de la consommation, en cas de litige non résolu après une réclamation écrite auprès de l'Atelier Brasa — Franck Bigand EI, vous pouvez recourir gratuitement au médiateur CM2C (Centre de la médiation de la consommation de conciliateurs de justice), 49 rue de Ponthieu, 75008 Paris, <a href="https://www.cm2c.net" target="_blank" rel="noopener">www.cm2c.net</a>.</p>
 </div>
@@ -464,12 +514,24 @@ body:has(.modal.ouvert) header, body:has(#lightbox[style*="display: block"]) hea
     <div class="champ-groupe" data-sujet="creations3d" style="display:none">
       <label for="objet3d">Votre création</label>
       <select id="objet3d" name="objet3d">
-        <option value="Boule de Noël au prénom — 16,90 €">Boule de Noël au prénom — 16,90 €</option>
-        <option value="Lot de 3 boules — 44,90 €">Lot de 3 boules — 44,90 €</option>
-        <option value="Autre création — sur demande">Autre création (médaille, plaque, patère…) — sur demande</option>
+        <optgroup label="Boules de Noël">
+          <option value="Boule de Noël au prénom — 16,90 €">Boule de Noël au prénom — 16,90 €</option>
+          <option value="Lot de 3 boules — 44,90 €">Lot de 3 boules — 44,90 €</option>
+          <option value="Boule plate « Premier Noël » — 9,90 €">Boule plate « Premier Noël » — 9,90 €</option>
+        </optgroup>
+        <optgroup label="Au prénom de votre chien">
+          <option value="Médaille ronde — 8,90 €">Médaille ronde — 8,90 €</option>
+          <option value="Médaille os — 8,90 €">Médaille os — 8,90 €</option>
+          <option value="Plaque « Ici vit… » — 19,90 €">Plaque « Ici vit… » — 19,90 €</option>
+          <option value="Plaque os — 19,90 €">Plaque os 20 cm — 19,90 €</option>
+          <option value="Patère queue de chien — 24,90 €">Patère queue de chien — 24,90 €</option>
+        </optgroup>
+        <optgroup label="Sur mesure">
+          <option value="Autre création — sur devis">Autre création — sur devis</option>
+        </optgroup>
       </select>
       <label for="texte3d">Prénom(s) ou texte à écrire</label>
-      <input id="texte3d" name="texte3d" placeholder="Ex : YUZU (ou 3 prénoms pour le lot)">
+      <input id="texte3d" name="texte3d" placeholder="Ex : YUZU (3 prénoms pour le lot, téléphone au dos pour une médaille)">
       <label for="couleurs3d">Couleurs souhaitées</label>
       <input id="couleurs3d" name="couleurs3d" placeholder="Ex : boule rouge, prénom doré">
       <label for="retrait3d">Retrait</label>
@@ -726,6 +788,7 @@ function majFormulaire(){
   });
 }
 function preselect(v){ document.getElementById('sujet').value = v; majFormulaire(); }
+function commander3d(v){ preselect('creations3d'); var o=document.getElementById('objet3d'); if(o){ o.value=v; } var r=document.getElementById('rdv'); if(r){ r.scrollIntoView({behavior:'smooth'}); } }
 majFormulaire();
 /* ===== Coloris paracorde & Biothane : affichage catalogue + sélection au formulaire ===== */
 window.selParacorde = [];
